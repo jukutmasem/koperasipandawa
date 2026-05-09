@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - Koperasi Pandawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .modal { transition: opacity 0.25s ease; }
+        body.modal-active { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+     <nav class="bg-gray-700 p-4 text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        
+        <div class="flex items-center space-x-3">
+            <img src="logo kop.png" alt="Logo" class="h-12 md:h-16 w-auto object-contain">
+            <h1 class="text-xl md:text-2xl font-bold italic tracking-tighter">KOPERASI PANDAWA</h1>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="hidden md:flex space-x-6 text-lg items-center">
+            <li><a href="index.html" class="nav-link hover:text-yellow-400 transition">Beranda</a></li>
+            <li><a href="struktur.html" class="nav-link hover:text-yellow-400 transition">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="nav-link hover:text-yellow-400 transition">Layanan</a></li>
+            <li><a href="kontak.html" class="nav-link hover:text-yellow-400 transition">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 transition shadow-md">Gabung</a></li>
+        </ul>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 absolute left-0 w-full p-6 shadow-xl border-t border-gray-600 transition-all duration-300">
+        <ul class="flex flex-col space-y-4 text-center text-lg font-medium">
+            <li><a href="index.html" class="block py-2 hover:text-yellow-400">Beranda</a></li>
+            <li><a href="struktur.html" class="block py-2 hover:text-yellow-400">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="block py-2 hover:text-yellow-400">Layanan</a></li>
+            <li><a href="kontak.html" class="block py-2 hover:text-yellow-400">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="block bg-yellow-400 text-blue-900 py-3 rounded-xl font-bold mt-2">Gabung Sekarang</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        // Toggle class 'hidden' untuk memunculkan/menyembunyikan menu
+        menu.classList.toggle('hidden');
+    });
+
+    // Menutup menu jika user mengklik area di luar menu
+    window.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+</script>
+
+    <section id="layanan" class="py-20 bg-gray-50 px-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800">Layanan Unggulan</h3>
+                <p class="text-gray-500 mt-2">Solusi keuangan tepat untuk kebutuhan Anggota (Klik untuk detail)</p>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div onclick="openModal('modal-bulanan')" class="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition duration-300 border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=80" alt="Kredit Bulanan" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-blue-800">Kredit Bulanan</h4>
+                        <p class="text-gray-600 mt-3 text-sm leading-relaxed">Kredit Bulanan bagi anggota dengan Bunga yang kompetitif.</p>
+                        <span class="text-blue-500 text-xs font-bold mt-4 block">Klik untuk selengkapnya →</span>
+                    </div>
+                </div>
+
+                <div onclick="openModal('modal-harian')" class="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition duration-300 border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=500&q=80" alt="Kredit Harian" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-blue-800">Kredit Harian</h4>
+                        <p class="text-gray-600 mt-3 text-sm leading-relaxed">Bantuan modal usaha bagi UMKM dengan proses yang sangat mudah.</p>
+                        <span class="text-blue-500 text-xs font-bold mt-4 block">Klik untuk selengkapnya →</span>
+                    </div>
+                </div>
+
+                <div onclick="openModal('modal-pelajar')" class="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition duration-300 border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=80" alt="Simpanan Pelajar" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-blue-800">Simpanan Pelajar</h4>
+                        <p class="text-gray-600 mt-3 text-sm leading-relaxed">Program menabung bagi pelajar untuk bekal masa depan</p>
+                        <span class="text-blue-500 text-xs font-bold mt-4 block">Klik untuk selengkapnya →</span>
+                    </div>
+                </div>
+
+                <div onclick="openModal('modal-upacara')" class="cursor-pointer bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition duration-300 border border-gray-100">
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=500&q=80" alt="Simpanan Upacara" class="w-full h-48 object-cover">
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-blue-800">Simpanan Upacara</h4>
+                        <p class="text-gray-600 mt-3 text-sm leading-relaxed">Program menabung bagi Umat Hindu untuk melancarkan upacara</p>
+                        <span class="text-blue-500 text-xs font-bold mt-4 block">Klik untuk selengkapnya →</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-bulanan" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50 shadow-lg" onclick="closeModal('modal-bulanan')"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-2xl shadow-2xl z-50 overflow-y-auto p-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4 border-b pb-2">Detail Kredit Bulanan</h2>
+            <p class="text-gray-600 mb-4">Layanan kredit dengan sistem angsuran per bulan yang diperuntukkan bagi Anggota tetap. Keunggulan:</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6 text-sm">
+                <li>Bunga menurun dan kompetitif</li>
+                <li>Jangka waktu fleksibel (12 - 60 bulan)</li>
+                <li>Proses pencairan cepat (maksimal 3 hari kerja)</li>
+                <li>Persyaratan mudah hanya dengan KTP & Jaminan</li>
+            </ul>
+            <button onclick="closeModal('modal-bulanan')" class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-lg hover:bg-gray-300 transition">Tutup</button>
+        </div>
+    </div>
+
+    <div id="modal-harian" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50 shadow-lg" onclick="closeModal('modal-harian')"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-2xl shadow-2xl z-50 overflow-y-auto p-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4 border-b pb-2">Detail Kredit Harian</h2>
+            <p class="text-gray-600 mb-4">Khusus bagi para pedagang atau pelaku UMKM yang membutuhkan perputaran modal cepat</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6 text-sm">
+                <li>Angsuran ditarik setiap hari langsung ke lokasi usaha</li>
+                <li>Sangat cocok untuk tambahan modal belanja harian</li>
+                <li>Limit hingga RP. 50.000.000</li>
+            </ul>
+            <button onclick="closeModal('modal-harian')" class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-lg hover:bg-gray-300 transition">Tutup</button>
+        </div>
+    </div>
+
+    <div id="modal-pelajar" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50 shadow-lg" onclick="closeModal('modal-pelajar')"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-2xl shadow-2xl z-50 overflow-y-auto p-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4 border-b pb-2">Detail Simpanan Pelajar</h2>
+            <p class="text-gray-600 mb-4">Edukasi finansial sejak dini untuk putra-putri Anggota Koperasi Pandawa</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6 text-sm">
+                <li>Setoran awal sangat ringan (mulai Rp 50.000)</li>
+                <li>Tanpa biaya administrasi bulanan</li>
+                <li>Bisa diambil untuk keperluan sekolah (semester/kenaikan)</li>
+            </ul>
+            <button onclick="closeModal('modal-pelajar')" class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-lg hover:bg-gray-300 transition">Tutup</button>
+        </div>
+    </div>
+
+    <div id="modal-upacara" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-[100]">
+        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50 shadow-lg" onclick="closeModal('modal-upacara')"></div>
+        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded-2xl shadow-2xl z-50 overflow-y-auto p-8">
+            <h2 class="text-2xl font-bold text-blue-800 mb-4 border-b pb-2">Detail Simpanan Upacara</h2>
+            <p class="text-gray-600 mb-4">Simpanan berjangka untuk persiapan pelaksanaan upacara keagamaan (Pitra Yadnya, Dewa Yadnya, dll).</p>
+            <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6 text-sm">
+                <li>Membantu perencanaan biaya upacara agar tidak mendadak</li>
+                <li>Mendapatkan jasa simpanan yang lebih tinggi</li>
+                <li>Dapat ditarik sesuai jangka waktu yang diambil</li>
+            </ul>
+            <button onclick="closeModal('modal-upacara')" class="w-full bg-gray-200 text-gray-700 font-bold py-2 rounded-lg hover:bg-gray-300 transition">Tutup</button>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-white py-10 text-center mt-20">
+        <p>&copy; 2026 Koperasi Pandawa. Seluruh Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script>
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('modal-active');
+        }
+
+        // Tutup modal jika tombol Esc ditekan
+        document.onkeydown = function(evt) {
+            evt = evt || window.event;
+            if (evt.keyCode == 27) {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => modal.classList.add('opacity-0', 'pointer-events-none'));
+                document.body.classList.remove('modal-active');
+            }
+        };
+    </script>
+
+</body>
+</html>

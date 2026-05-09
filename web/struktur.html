@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struktur Organisasi - Koperasi Pandawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+      <nav class="bg-gray-700 p-4 text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        
+        <div class="flex items-center space-x-3">
+            <img src="logo kop.png" alt="Logo" class="h-12 md:h-16 w-auto object-contain">
+            <h1 class="text-xl md:text-2xl font-bold italic tracking-tighter">KOPERASI PANDAWA</h1>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="hidden md:flex space-x-6 text-lg items-center">
+            <li><a href="index.html" class="nav-link hover:text-yellow-400 transition">Beranda</a></li>
+            <li><a href="struktur.html" class="nav-link hover:text-yellow-400 transition">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="nav-link hover:text-yellow-400 transition">Layanan</a></li>
+            <li><a href="kontak.html" class="nav-link hover:text-yellow-400 transition">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 transition shadow-md">Gabung</a></li>
+        </ul>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 absolute left-0 w-full p-6 shadow-xl border-t border-gray-600 transition-all duration-300">
+        <ul class="flex flex-col space-y-4 text-center text-lg font-medium">
+            <li><a href="index.html" class="block py-2 hover:text-yellow-400">Beranda</a></li>
+            <li><a href="struktur.html" class="block py-2 hover:text-yellow-400">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="block py-2 hover:text-yellow-400">Layanan</a></li>
+            <li><a href="kontak.html" class="block py-2 hover:text-yellow-400">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="block bg-yellow-400 text-blue-900 py-3 rounded-xl font-bold mt-2">Gabung Sekarang</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        // Toggle class 'hidden' untuk memunculkan/menyembunyikan menu
+        menu.classList.toggle('hidden');
+    });
+
+    // Menutup menu jika user mengklik area di luar menu
+    window.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+</script>
+
+    <section class="py-16 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 text-blue-700">Struktur Organisasi</h2>
+
+            <div class="mb-20">
+                <h4 class="text-2xl font-bold mb-8 border-l-8 border-blue-600 pl-4">Pengurus</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow text-center border-t-4 border-blue-600">
+                        <img src="ketua.jpg" class="w-24 h-24 rounded-full mx-auto mb-4">
+                        <h5 class="font-bold text-lg">I WAYAN SUKENA</h5>
+                        <p class="text-blue-600 text-sm font-bold uppercase">Ketua</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow text-center border-t-4 border-blue-600">
+                        <img src="sekretaris.jpg" class="w-24 h-24 rounded-full mx-auto mb-4">
+                        <h5 class="font-bold text-lg">I MADE SUWIKA</h5>
+                        <p class="text-blue-600 text-sm font-bold uppercase">Sekretaris</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow text-center border-t-4 border-blue-600">
+                        <img src="bendahara.jpg" class="w-24 h-24 rounded-full mx-auto mb-4">
+                        <h5 class="font-bold text-lg">NI NENGAH YUDIARI</h5>
+                        <p class="text-blue-600 text-sm font-bold uppercase">Bendahara</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-20">
+                <h4 class="text-2xl font-bold mb-8 border-l-8 border-green-600 pl-4">Pengawas</h4>
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-6 md:space-y-0">
+                    <div class="flex-1 flex items-center bg-white p-6 rounded-2xl shadow border-l-8 border-green-500">
+                        <img src="ketuapengawas.jpg" class="w-20 h-20 rounded-xl mr-6">
+                        <div><h5 class="font-bold">I NYOMAN LANA</h5><p class="text-green-600 text-xs font-bold uppercase">Ketua Pengawas</p></div>
+                    </div>
+                    <div class="flex-1 flex items-center bg-white p-6 rounded-2xl shadow border-l-8 border-green-500">
+                        <img src="p1.jpeg" class="w-20 h-20 rounded-xl mr-6">
+                        <div><h5 class="font-bold">I MADE SUGIARNATHA</h5><p class="text-green-600 text-xs font-bold uppercase">Anggota Pengawas I</p></div>
+                    </div>
+                    <div class="flex-1 flex items-center bg-white p-6 rounded-2xl shadow border-l-8 border-green-500">
+                        <img src="p2.jpeg" class="w-20 h-20 rounded-xl mr-6">
+                        <div><h5 class="font-bold">I MADE SETIANA</h5><p class="text-green-600 text-xs font-bold uppercase">Anggota Pengawas II</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-20">
+                <h4 class="text-2xl font-bold mb-8 border-l-8 border-blue-900 pl-4">Pengelola</h4>
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-6 md:space-y-0">
+                    <div class="flex-1 flex items-center bg-white p-6 rounded-2xl shadow border-l-8 border-blue-900">
+                        <img src="sekretaris.jpg" class="w-20 h-20 rounded-xl mr-6">
+                        <div><h5 class="font-bold">I MADE SUWIKA</h5><p class="text-blue-900 text-xs font-bold uppercase">Manajer Utama</p></div>
+                    </div>
+                    <div class="flex-1 flex items-center bg-white p-6 rounded-2xl shadow border-l-8 border-blue-900">
+                        <img src="bendahara.jpg" class="w-20 h-20 rounded-xl mr-6">
+                        <div><h5 class="font-bold">NI NENGAH YUDIARI</h5><p class="text-blue-900 text-xs font-bold uppercase">Kabag Akuntansi</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Staff Operasional -->
+            <div>
+                <div class="flex items-center mb-10">
+                    <h4 class="text-2xl font-bold mb-8 border-l-8 border-yellow-400 pl-4">Staff Operasional</h4>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-4">
+                            <img src="DMIN.jpg" class="w-20 h-20 rounded-full grayscale group-hover:grayscale-0 transition duration-300 shadow-lg">
+                        </div>
+                        <h5 class="font-bold text-lg text-gray-900">I KADEK SUGIARTANA</h5>
+                        <p class="text-sm text-yellow-600 font-medium">Admin</p>
+                    </div>
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-4">
+                            <img src="kredit.jpg" class="w-20 h-20 rounded-full grayscale group-hover:grayscale-0 transition duration-300 shadow-lg">
+                        </div>
+                        <h5 class="font-bold text-lg text-gray-900">NURJANNAH</h5>
+                        <p class="text-sm text-yellow-600 font-medium">Kabag Kredit</p>
+                    </div>
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-4">
+                            <img src="kolek1.jpg" class="w-20 h-20 rounded-full grayscale group-hover:grayscale-0 transition duration-300 shadow-lg">
+                        </div>
+                        <h5 class="font-bold text-lg text-gray-900">NI WAYAN JUTIANI</h5>
+                        <p class="text-sm text-yellow-600 font-medium">Kolektor I</p>
+                    </div>
+                    <div class="text-center group">
+                        <div class="relative inline-block mb-4">
+                            <img src="KOLEK2.jpeg" class="w-20 h-20 rounded-full grayscale group-hover:grayscale-0 transition duration-300 shadow-lg">
+                        </div>
+                        <h5 class="font-bold text-lg text-gray-900">NI KOMANG ARSI NINGSIH SHINTIA DEWI</h5>
+                        <p class="text-sm text-yellow-600 font-medium">Kolektor II</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-6 text-center">
+        <p>&copy; 2026 Koperasi Pandawa. Seluruh Hak Cipta Dilindungi.</p>
+    </footer>
+</body>
+</html>

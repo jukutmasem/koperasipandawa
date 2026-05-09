@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Koperasi Pandawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-gray-700 p-4 text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        
+        <div class="flex items-center space-x-3">
+            <img src="logo kop.png" alt="Logo" class="h-12 md:h-16 w-auto object-contain">
+            <h1 class="text-xl md:text-2xl font-bold italic tracking-tighter">KOPERASI PANDAWA</h1>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="hidden md:flex space-x-6 text-lg items-center">
+            <li><a href="index.html" class="nav-link hover:text-yellow-400 transition">Beranda</a></li>
+            <li><a href="struktur.html" class="nav-link hover:text-yellow-400 transition">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="nav-link hover:text-yellow-400 transition">Layanan</a></li>
+            <li><a href="kontak.html" class="nav-link hover:text-yellow-400 transition">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 transition shadow-md">Gabung</a></li>
+        </ul>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 absolute left-0 w-full p-6 shadow-xl border-t border-gray-600 transition-all duration-300">
+        <ul class="flex flex-col space-y-4 text-center text-lg font-medium">
+            <li><a href="index.html" class="block py-2 hover:text-yellow-400">Beranda</a></li>
+            <li><a href="struktur.html" class="block py-2 hover:text-yellow-400">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="block py-2 hover:text-yellow-400">Layanan</a></li>
+            <li><a href="kontak.html" class="block py-2 hover:text-yellow-400">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="block bg-yellow-400 text-blue-900 py-3 rounded-xl font-bold mt-2">Gabung Sekarang</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        // Toggle class 'hidden' untuk memunculkan/menyembunyikan menu
+        menu.classList.toggle('hidden');
+    });
+
+    // Menutup menu jika user mengklik area di luar menu
+    window.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+</script>
+   <header class="relative bg-gray-900 h-[500px] flex items-center justify-center text-white overflow-hidden">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="lb.jpeg" 
+             alt="Background Koperasi" 
+             class="w-full h-full object-cover">
+        
+        <div class="absolute inset-0 bg-blue-900/60 mix-blend-multiply"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 text-center">
+        <h2 class="text-5xl md:text-6xl font-extrabold mb-4 drop-shadow-lg">
+            Maju Jaya dan Selalu Dihati
+        </h2>
+        <p class="text-xl md:text-2xl opacity-90 mb-8 drop-shadow-md">
+            Amanah, Transparan, dan Menguntungkan untuk Seluruh Anggota.
+        </p>
+        </div>
+    </header>
+
+    <section id="layanan" class="py-20 bg-gray-50 px-4">
+    <div class="container mx-auto">
+        <div class="text-center mb-16">
+            <h3 class="text-4xl font-bold text-gray-800">Latar Belakang</h3>
+            <p class="text-gray-500 mt-2">Koperasi Pandawa</p>
+            <div class="w-24 h-1 bg-yellow-500 mx-auto mt-4"></div>
+        </div>
+<p class="text-gray-500 mt-2">Awal berdirinya Koperasi Pandawa adalah suatu perkumpulan pedagang di sebuah pantai yang disebut Warung Menengen yang berada di Kawasan Pantai Pandawa</p>
+<p class="text-gray-500 mt-2">Pada saat itu, para pedagang ini di datangi oleh Pejabat Koperasi yang ingin menawarkan untuk menjadi bagian dari Unit mereka, yang dimana beliau siap memberikan pinjaman modal untuk Koperasi yang akan dibangun ini</p>
+<p class="text-gray-500 mt-2">Namun, setelah melewati perbincangan lama  dan meminta saran terhadap pemerintahan desa pada saat itu, Dengan keputusan akhir yaitu akan membangun Koperasi Sendiri tanpa bantuan dari pihak lainnya, dengan modal yang bisa mereka kumpulan pada saat itu</p>
+<p class="text-gray-500 mt-2">Dikarenakan mereka merupakan pedagang di kawasan Pantai Pandawa, Terbentuklah Koperasi tersebut dengan nama Koperasi Pandawa</p>
+<p class="text-gray-500 mt-2">Koperasi Pandawa terbentuk pada tanggal 24 November 2011, namun izin dikeluarkan pada tahun 2015
+</p>
+           
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            
+        </div>     
+        
+    </section>
+
+    <footer id="kontak" class="bg-gray-900 text-white py-10 text-center">
+        <p>&copy; 2026 Koperasi Pandawa. Seluruh Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>

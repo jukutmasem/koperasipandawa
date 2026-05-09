@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Koperasi Pandawa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+     <nav class="bg-gray-700 p-4 text-white sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+        
+        <div class="flex items-center space-x-3">
+            <img src="logo kop.png" alt="Logo" class="h-12 md:h-16 w-auto object-contain">
+            <h1 class="text-xl md:text-2xl font-bold italic tracking-tighter">KOPERASI PANDAWA</h1>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-2xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="hidden md:flex space-x-6 text-lg items-center">
+            <li><a href="index.html" class="nav-link hover:text-yellow-400 transition">Beranda</a></li>
+            <li><a href="struktur.html" class="nav-link hover:text-yellow-400 transition">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="nav-link hover:text-yellow-400 transition">Layanan</a></li>
+            <li><a href="kontak.html" class="nav-link hover:text-yellow-400 transition">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="bg-yellow-400 text-blue-900 px-4 py-2 rounded-lg font-bold hover:bg-yellow-300 transition shadow-md">Gabung</a></li>
+        </ul>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 absolute left-0 w-full p-6 shadow-xl border-t border-gray-600 transition-all duration-300">
+        <ul class="flex flex-col space-y-4 text-center text-lg font-medium">
+            <li><a href="index.html" class="block py-2 hover:text-yellow-400">Beranda</a></li>
+            <li><a href="struktur.html" class="block py-2 hover:text-yellow-400">Struktur Tim</a></li>
+            <li><a href="layanan.html" class="block py-2 hover:text-yellow-400">Layanan</a></li>
+            <li><a href="kontak.html" class="block py-2 hover:text-yellow-400">Kontak</a></li>
+            <li><a href="https://wa.me/6281237569244" class="block bg-yellow-400 text-blue-900 py-3 rounded-xl font-bold mt-2">Gabung Sekarang</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+
+    btn.addEventListener('click', () => {
+        // Toggle class 'hidden' untuk memunculkan/menyembunyikan menu
+        menu.classList.toggle('hidden');
+    });
+
+    // Menutup menu jika user mengklik area di luar menu
+    window.addEventListener('click', (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+</script>
+    <header class="bg-yellow-600 py-16 text-center text-white">
+        <h2 class="text-4xl font-extrabold mb-2">Hubungi Kami</h2>
+        <p class="text-blue-100 italic">Kami siap melayani pertanyaan dan kebutuhan Anda</p>
+    </header>
+
+    <section class="py-20 px-4">
+        <div class="container mx-auto max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Mari Berkoperasi</h3>
+                    <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                        Silahkan hubungi kami melalui saluran komunikasi resmi Koperasi Pandawa di bawah ini untuk respon yang lebih cepat.
+                    </p>
+
+                    <div class="space-y-6">
+                        <a href="https://wa.me/6281237569244" target="_blank" class="flex items-center p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition border-l-8 border-green-500 group">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-green-500 transition">
+                                <i class="fab fa-whatsapp text-2xl text-green-600 group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">WhatsApp</h4>
+                                <p class="text-gray-500">+62 812-3756-9244</p>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/koperasipandawakutuh" target="_blank" class="flex items-center p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition border-l-8 border-pink-500 group">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-pink-500 transition">
+                                <i class="fab fa-instagram text-2xl text-pink-600 group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Instagram</h4>
+                                <p class="text-gray-500">@koperasipandawakutuh</p>
+                            </div>
+                        </a>
+
+                        <a href="https://facebook.com/koperasi.kutuh" target="_blank" class="flex items-center p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition border-l-8 border-blue-700 group">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f text-2xl text-blue-700 group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Facebook</h4>
+                                <p class="text-gray-500">Koperasi Pandawa Kutuh</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:info@koperasipandawa.id" class="flex items-center p-4 bg-white rounded-2xl shadow-sm hover:shadow-md transition border-l-8 border-red-500 group">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-red-500 transition">
+                                <i class="far fa-envelope text-2xl text-red-600 group-hover:text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Email Resmi</h4>
+                                <p class="text-gray-500">koppandawakutuh@gmail.com</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Lokasi Kantor</h3>
+                    <div class="w-full h-[400px] rounded-3xl overflow-hidden shadow-lg border-4 border-white">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.5516817036755!2d115.17807127482165!3d-8.828117690349364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd25b5ba49fb139%3A0x26befd0d59b22fc3!2sKoperasi%20Pandawa!5e0!3m2!1sid!2sid!4v1778140518911!5m2!1sid!2sid" 
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                            
+                        </iframe>
+                    </div>
+                    <p class="mt-4 text-gray-500 text-center italic">
+                        Jl. Gunung Payung Lingkungan Pantigiri No.1 Desa Kutuh Kecamatan Kuta Selatan Kabupaten Badung-Bali.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+     <footer id="kontak" class="bg-gray-900 text-white py-10 text-center">
+        <p>&copy; 2026 Koperasi Pandawa. Seluruh Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
